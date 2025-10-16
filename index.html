@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kopitiam Corner — Menu</title>
+  <style>
+    :root{
+      --bg:#fff8f0;
+      --accent:#b84b2a;
+      --muted:#6b6b6b;
+      --card:#fff;
+      --glass: rgba(255,255,255,0.7);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg,var(--bg),#fff);
+      color:#222;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+    header{
+      position:sticky; top:0; z-index:40;
+      backdrop-filter: blur(6px);
+      background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.6));
+      border-bottom:1px solid rgba(0,0,0,0.05);
+    }
+    .nav{
+      max-width:1100px;
+      margin:0 auto;
+      display:flex;
+      gap:1rem;
+      align-items:center;
+      padding:0.8rem 1rem;
+    }
+    .brand{
+      display:flex;
+      gap:.6rem;
+      align-items:center;
+      font-weight:700;
+      color:var(--accent);
+      font-size:1.1rem;
+    }
+    .brand .logo{
+      width:44px;height:44px;border-radius:8px;
+      display:inline-grid;place-items:center;
+      background:linear-gradient(135deg,#ffd7b5,#ffb88c);
+      box-shadow: 0 6px 20px rgba(184,75,42,0.08);
+      border:1px solid rgba(0,0,0,0.03);
+      font-weight:800;color:#6b2a12;
+    }
+    nav{margin-left:auto; display:flex; gap:.5rem; align-items:center}
+    nav a{color:var(--muted); text-decoration:none; padding:.45rem .6rem; border-radius:6px; font-weight:600}
+    nav a:hover{background:rgba(184,75,42,0.06); color:var(--accent)}
+    main{max-width:1100px;margin:1.2rem auto;padding:0 1rem 4rem}
+    .hero{
+      display:grid;grid-template-columns:1fr 320px; gap:1rem; align-items:center;
+    }
+    .hero-card{
+      background:var(--card); padding:1.2rem; border-radius:12px; box-shadow:0 8px 30px rgba(15,15,15,0.03);
+    }
+    .hero h1{margin:0 0 .4rem 0; color:var(--accent)}
+    .hero p{margin:0;color:var(--muted)}
+    .cta{margin-top:1rem; display:flex; gap:.6rem}
+    .btn{
+      background:var(--accent); color:white; border:none; padding:.6rem .9rem; border-radius:8px; font-weight:700; cursor:pointer;
+    }
+    .btn.secondary{background:transparent;color:var(--accent); border:1px solid rgba(184,75,42,0.12)}
+    .card{background:var(--card); padding:1rem; border-radius:12px; box-shadow:0 6px 18px rgba(15,15,15,0.03)}
+    .menu-grid{display:grid; grid-template-columns: 1fr 360px; gap:1rem; margin-top:1rem}
+    .menu-list{padding:0; margin:0; list-style:none}
+    .category{margin-bottom:1rem}
+    .category h3{margin:.4rem 0 .6rem 0; color:#333}
+    .item{
+      display:flex; justify-content:space-between; align-items:flex-start; gap:1rem;
+      padding:.55rem .6rem; border-radius:8px; border:1px dashed rgba(0,0,0,0.03);
+      margin-bottom:.5rem; background:linear-gradient(180deg, rgba(255,255,255,1), rgba(255,255,255,0.98))
+    }
+    .item .left{display:flex; flex-direction:column}
+    .item .title{font-weight:700}
+    .item .meta{color:var(--muted); font-size:.92rem}
+    .price{font-weight:800; color:var(--accent)}
+    .add-row{display:flex; gap:.5rem; margin-top:.6rem; align-items:center}
+    select, input[type="number"]{
+      padding:.3rem .5rem; border-radius:6px; border:1px solid rgba(0,0,0,.06);
+      font-size:.95rem;
+    }
+    .cart{
+      position:sticky; top:88px;
+    }
+    .cart h4{margin:0 0 .6rem 0}
+    .cart-list{list-style:none; padding:0; margin:0}
+    .cart-item{display:flex; justify-content:space-between; gap:.6rem; padding:.5rem; border-radius:8px; background:rgba(0,0,0,0.02); margin-bottom:.5rem}
+    .muted{color:var(--muted); font-size:.95rem}
+    footer{max-width:1100px; margin:2rem auto 4rem; padding:1rem; color:var(--muted); text-align:center}
+    /* responsive */
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr}
+      .menu-grid{grid-template-columns:1fr}
+      .cart{position:static}
+    }
+    /* small helper styles for customisation checkboxes */
+    .opts{display:flex; gap:.4rem; flex-wrap:wrap; margin-top:.45rem}
+    .opt{padding:.25rem .45rem; border-radius:8px; background:rgba(0,0,0,0.03); font-weight:600; font-size:.9rem}
+    .price-note{font-size:.9rem; color:var(--muted); margin-top:.3rem}
+    .total-row{display:flex; justify-content:space-between; align-items:center; margin-top:.8rem; font-weight:800; font-size:1.05rem}
+    .empty{color:var(--muted); font-style:italic; padding:.6rem; border-radius:8px; background:rgba(0,0,0,0.02)}
+    form.contact{display:flex; flex-direction:column; gap:.6rem}
+    textarea{min-height:80px; padding:.6rem; border-radius:8px; border:1px solid rgba(0,0,0,0.06)}
+    .small{font-size:.9rem;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <div class="logo">☕</div>
+        Kopitiam Corner
+      </div>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-card">
+        <h1>Welcome to Kopitiam Corner</h1>
+        <p>Your friendly neighbourhood kopi & teh stall — classic local drinks made simple and affordable.</p>
+        <div class="cta">
+          <button class="btn" onclick="document.querySelector('#menu').scrollIntoView({behavior:'smooth'})">View Menu</button>
+          <button class="btn secondary" onclick="document.querySelector('#contact').scrollIntoView({behavior:'smooth'})">Contact</button>
+        </div>
+        <p class="price-note">Prices shown are in SGD. Iced (Peng) +$0.20, Extra Strong (Gao) +$0.10 unless specified.</p>
+      </div>
+
+      <aside class="card cart" aria-label="Cart">
+        <h4>Your Order</h4>
+        <ul class="cart-list" id="cartList">
+          <li class="empty" id="cartEmpty">No items yet — add something from the menu!</li>
+        </ul>
+        <div class="total-row">
+          <div>Total</div>
+          <div id="cartTotal">$0.00</div>
+        </div>
+        <div style="margin-top:.6rem; display:flex; gap:.5rem">
+          <button class="btn" id="checkoutBtn" onclick="checkout()" disabled>Checkout</button>
+          <button class="btn secondary" onclick="clearCart()">Clear</button>
+        </div>
+      </aside>
+    </section>
+
+    <section id="menu" style="margin-top:1rem">
+      <div class="menu-grid">
+        <div class="card">
+          <h2>Menu</h2>
+
+          <!-- Kopi -->
+          <div class="category">
+            <h3>Kopi (Coffee)</h3>
+            <ul class="menu-list" id="kopiList"></ul>
+            <p class="small">Notes: "Peng" = iced (+$0.20). "Siew Dai" = less sugar (free). "Kosong" = no sugar (free). "Gao" = extra strong (+$0.10).</p>
+          </div>
+
+          <!-- Teh -->
+          <div class="category">
+            <h3>Teh (Tea) & Others</h3>
+            <ul class="menu-list" id="tehList"></ul>
+          </div>
+
+          <!-- Cold Canned -->
+          <div class="category">
+            <h3>Cold Canned Drinks</h3>
+            <ul class="menu-list" id="cannedList"></ul>
+          </div>
+
+          <!-- Add-ons -->
+          <div class="category">
+            <h3>Add-ons & Customisations</h3>
+            <p class="muted">Iced (Peng) – +$0.20 · Extra Strong (Gao) – +$0.10 · Ginger (Halia) – +$0.10 · Less sugar (Siew Dai) / No sugar (Kosong) – free</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Quick Tips</h3>
+          <ul>
+            <li class="muted">Tap "Add" to add an item to the cart. Use options for iced / gao etc.</li>
+            <li class="muted">You can update quantity in the cart.</li>
+            <li class="muted">Checkout button simulates order submission (demo only).</li>
+          </ul>
+
+          <div style="margin-top:1rem">
+            <h4>Popular</h4>
+            <div class="item" style="margin-top:.5rem">
+              <div class="left">
+                <div class="title">Kopi</div>
+                <div class="meta">Classic kopitiam coffee with condensed milk</div>
+              </div>
+              <div><div class="price">$1.50</div></div>
+            </div>
+
+            <div class="item" style="margin-top:.5rem">
+              <div class="left">
+                <div class="title">Milo Dinosaur</div>
+                <div class="meta">Milo + heap of powder</div>
+              </div>
+              <div><div class="price">$2.20</div></div>
+            </div>
+
+            <div style="margin-top:1rem">
+              <h4>Contact</h4>
+              <p class="muted">Phone: 9123 4567 (demo) · Opening: 7:00 AM – 3:00 PM · Cash preferred</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" style="margin-top:1rem">
+      <div class="card">
+        <h2>About Kopitiam Corner</h2>
+        <p class="muted">Kopitiam Corner is a small, friendly drink stall serving classic local coffees and teas. We focus on simple flavours, quick service, and wallet-friendly prices. Everything is made-to-order—tell us if you'd like it less sweet, iced, or stronger.</p>
+      </div>
+    </section>
+
+    <section id="contact" style="margin-top:1rem">
+      <div class="card">
+        <h2>Contact</h2>
+        <form class="contact" onsubmit="event.preventDefault(); alert('Demo contact — message not sent.');">
+          <label>
+            Name
+            <input required placeholder="Your name" />
+          </label>
+          <label>
+            Message
+            <textarea placeholder="Message (e.g. catering, bulk order)"></textarea>
+          </label>
+          <div style="display:flex; gap:.6rem">
+            <button class="btn" type="submit">Send</button>
+            <button class="btn secondary" type="button" onclick="window.open('tel:91234567')">Call</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    Kopitiam Corner · Classic kopi & teh · Demo website — not a real business.
+  </footer>
+
+  <script>
+    // --- Menu data (from user) ---
+    const menuData = {
+      kopi: [
+        { id:'kopi', name:'Kopi — Coffee with condensed milk', price:1.50, tags:['peng','siew','kosong','gao']},
+        { id:'kopi-o', name:'Kopi O — Black coffee with sugar', price:1.40, tags:['peng','kosong','gao']},
+        { id:'kopi-c', name:'Kopi C — Coffee with evaporated milk', price:1.50, tags:['peng','siew','kosong','gao']},
+        { id:'kopi-o-kosong', name:'Kopi O Kosong — Black coffee, no sugar', price:1.40, tags:['peng','gao']},
+        { id:'kopi-siew', name:'Kopi Siew Dai — Less sugar', price:1.50, tags:['peng','gao']},
+        { id:'kopi-gao', name:'Kopi Gao — Extra strong', price:1.60, tags:['peng']},
+        // note: Kopi Peng is iced version of any Kopi (+0.20) handled as customization
+      ],
+      teh: [
+        { id:'teh', name:'Teh — Tea with condensed milk', price:1.50, tags:['peng','siew','kosong','halia','gao']},
+        { id:'teh-o', name:'Teh O — Black tea with sugar', price:1.40, tags:['peng','kosong','gao']},
+        { id:'teh-c', name:'Teh C — Tea with evaporated milk', price:1.50, tags:['peng','siew','kosong','gao']},
+        { id:'teh-tarik', name:'Teh Tarik — Pulled milk tea', price:1.60, tags:['peng','siew','kosong']},
+        { id:'teh-o-kosong', name:'Teh O Kosong — Black tea, no sugar', price:1.40, tags:['peng','gao']},
+        { id:'teh-halia', name:'Teh Halia — Ginger tea', price:1.60, tags:['peng']},
+        { id:'teh-peng', name:'Teh Peng — Iced version (note: iced option available)', price:1.70, tags:[]}, // included for reference
+        { id:'milo', name:'Milo — Classic chocolate malt', price:1.60, tags:['peng']},
+        { id:'milo-dino', name:'Milo Dinosaur — Milo + heap of powder', price:2.20, tags:['peng']},
+        { id:'horlicks', name:'Horlicks — Malted milk drink', price:1.60, tags:['peng']},
+        { id:'barley', name:'Barley (Hot/Iced)', price:1.20, tags:['peng']},
+        { id:'bandung', name:'Bandung — Rose syrup + milk', price:1.50, tags:['peng']},
+        { id:'limau', name:'Limau — Calamansi lime juice', price:1.20, tags:['peng']},
+        { id:'chrysanthemum', name:'Chrysanthemum Tea', price:1.20, tags:['peng']},
+        { id:'green-canned', name:'Green Tea (Canned)', price:1.30, tags:[]}
+      ],
+      canned: [
+        { id:'coke', name:'Coke / Coke Zero', price:1.50 },
+        { id:'100plus', name:'100 Plus', price:1.50 },
+        { id:'iced-lemon', name:'Iced Lemon Tea', price:1.50 },
+        { id:'soya', name:'Soya Bean', price:1.50 },
+        { id:'grass-jelly', name:'Grass Jelly', price:1.50 }
+      ],
+      addons: {
+        peng: {name:'Iced (Peng)', price:0.20},
+        gao: {name:'Extra Strong (Gao)', price:0.10},
+        halia: {name:'Ginger (Halia)', price:0.10},
+        siew: {name:'Less Sugar (Siew Dai)', price:0},
+        kosong: {name:'No Sugar (Kosong)', price:0}
+      }
+    };
+
+    // --- Render functions ---
+    function fmt(v){ return '$' + v.toFixed(2); }
+
+    function el(tag, attrs={}, children=''){ const e = document.createElement(tag); for(const k in attrs) { if(k.startsWith('on')) e.addEventListener(k.slice(2), attrs[k]); else if(k==='html') e.innerHTML = attrs[k]; else e.setAttribute(k, attrs[k]); } if(children){ if(typeof children === 'string') e.appendChild(document.createTextNode(children)); else if(Array.isArray(children)) children.forEach(c=>e.appendChild(c)); else e.appendChild(children); } return e; }
+
+    function renderList(listEl, items, allowOptions=true){
+      items.forEach(it=>{
+        const li = el('li', {class:'item'});
+        const left = el('div',{class:'left'});
+        left.appendChild(el('div',{class:'title'}, it.name));
+        left.appendChild(el('div',{class:'meta'}, it.tags && it.tags.length ? ('Options: ' + it.tags.map(t=>displayTag(t)).join(', ')) : ''));
+        li.appendChild(left);
+
+        const right = el('div',{style:'text-align:right'});
+        right.appendChild(el('div',{class:'price'}, fmt(it.price)));
+        // add controls
+        const addRow = el('div',{class:'add-row'});
+        // customization selectors
+        const optsWrap = el('div',{style:'display:flex; gap:.4rem; align-items:center'});
+        // We'll show a small select for common options: iced / extra strong / ginger / sugar levels if available
+        const optInputs = {};
+        if(it.tags && it.tags.length){
+          // iced checkbox
+          if(it.tags.includes('peng') || true){
+            const cbIced = el('label',{class:'opt'});
+            const inp = document.createElement('input');
+            inp.type='checkbox'; inp.style.marginRight='6px';
+            inp.title = 'Iced (Peng) +$0.20';
+            cbIced.appendChild(inp);
+            cbIced.appendChild(document.createTextNode('Peng'));
+            optsWrap.appendChild(cbIced);
+            optInputs.peng = inp;
+          }
+          if(it.tags.includes('gao') || it.name.toLowerCase().includes('gao')){
+            const cb = el('label',{class:'opt'});
+            const inp = document.createElement('input');
+            inp.type='checkbox'; inp.style.marginRight='6px';
+            inp.title='Extra strong (Gao) +$0.10';
+            cb.appendChild(inp); cb.appendChild(document.createTextNode('Gao'));
+            optsWrap.appendChild(cb); optInputs.gao=inp;
+          } else {
+            // allow gao as well for most drinks, user menu allowed extra strong for kopi
+            const cb = el('label',{class:'opt'});
+            const inp = document.createElement('input'); inp.type='checkbox'; inp.style.marginRight='6px';
+            cb.appendChild(inp); cb.appendChild(document.createTextNode('Gao'));
+            optsWrap.appendChild(cb); optInputs.gao=inp;
+          }
+          // ginger option if tag present or for teas
+          const cbG = el('label',{class:'opt'});
+          const inpG = document.createElement('input'); inpG.type='checkbox'; inpG.style.marginRight='6px';
+          cbG.appendChild(inpG); cbG.appendChild(document.createTextNode('Halia'));
+          optsWrap.appendChild(cbG); optInputs.halia = inpG;
+
+          // sugar level select
+          const sugar = document.createElement('select');
+          sugar.innerHTML = '<option value="regular">Regular</option><option value="siew">Siew Dai (Less sugar)</option><option value="kosong">Kosong (No sugar)</option>';
+          sugar.title='Sugar level';
+          optInputs.sugar = sugar;
+          optsWrap.appendChild(sugar);
+        }
+
+        addRow.appendChild(optsWrap);
+
+        const qty = document.createElement('input'); qty.type='number'; qty.min=1; qty.value=1; qty.style.width='62px';
+        addRow.appendChild(qty);
+
+        const addBtn = el('button',{class:'btn', onclick:()=> addToCart(it, {qty: parseInt(qty.value||1), opts: readOptions(optInputs)})}, 'Add');
+        addRow.appendChild(addBtn);
+
+        right.appendChild(addRow);
+        li.appendChild(right);
+        listEl.appendChild(li);
+      });
+    }
+
+    function displayTag(t){
+      switch(t){
+        case 'peng': return 'Peng (Iced)';
+        case 'siew': return 'Siew Dai (Less sugar)';
+        case 'kosong': return 'Kosong (No sugar)';
+        case 'gao': return 'Gao (Extra strong)';
+        case 'halia': return 'Halia (Ginger)';
+        default: return t;
+      }
+    }
+
+    // --- Cart logic ---
+    let cart = [];
+
+    function readOptions(inputs){
+      if(!inputs) return {};
+      return {
+        peng: !!(inputs.peng && inputs.peng.checked),
+        gao: !!(inputs.gao && inputs.gao.checked),
+        halia: !!(inputs.halia && inputs.halia.checked),
+        sugar: inputs.sugar ? inputs.sugar.value : 'regular'
+      };
+    }
+
+    function addToCart(item, {qty=1, opts={}} = {}){
+      // compute base price + addons
+      const base = Number(item.price);
+      let addonTotal = 0;
+      if(opts.peng) addonTotal += menuData.addons.peng.price;
+      if(opts.gao) addonTotal += menuData.addons.gao.price;
+      if(opts.halia) addonTotal += menuData.addons.halia.price;
+      const unit = +(base + addonTotal);
+      // store cart entry keyed by item id + JSON of opts
+      const key = item.id + '::' + JSON.stringify(opts);
+      // find existing
+      const idx = cart.findIndex(c=>c.key===key);
+      if(idx>-1){ cart[idx].qty += qty; }
+      else {
+        cart.push({ key, id:item.id, name:item.name, unit, qty, opts });
+      }
+      renderCart();
+    }
+
+    function renderCart(){
+      const list = document.getElementById('cartList');
+      const totalEl = document.getElementById('cartTotal');
+      const checkoutBtn = document.getElementById('checkoutBtn');
+      list.innerHTML='';
+      if(cart.length===0){
+        const li = document.createElement('li'); li.className='empty'; li.id='cartEmpty';
+        li.textContent = 'No items yet — add something from the menu!';
+        list.appendChild(li);
+        totalEl.textContent = '$0.00';
+        checkoutBtn.disabled = true;
+        return;
+      }
+      cart.forEach((c, i)=>{
+        const li = document.createElement('li'); li.className='cart-item';
+        const left = document.createElement('div'); left.style.flex='1';
+        left.appendChild(document.createElement('div')).textContent = c.name;
+        const meta = document.createElement('div'); meta.className='muted';
+        const optsList = [];
+        if(c.opts.peng) optsList.push('Peng');
+        if(c.opts.gao) optsList.push('Gao');
+        if(c.opts.halia) optsList.push('Halia');
+        if(c.opts.sugar && c.opts.sugar!=='regular') optsList.push(c.opts.sugar==='siew' ? 'Siew Dai' : 'Kosong');
+        meta.textContent = optsList.join(' · ');
+        left.appendChild(meta);
+
+        const right = document.createElement('div'); right.style.textAlign='right';
+        right.appendChild(document.createElement('div')).textContent = fmt(c.unit * c.qty);
+        const controls = document.createElement('div'); controls.style.marginTop='.4rem; display:flex; gap:.3rem; justifyContent:'flex-end';
+        const q = document.createElement('input'); q.type='number'; q.value=c.qty; q.min=0; q.style.width='64px';
+        q.addEventListener('change', ()=>{
+          const v = parseInt(q.value||0);
+          if(v<=0){ cart.splice(i,1); } else { cart[i].qty = v; }
+          renderCart();
+        });
+        const del = document.createElement('button'); del.className='btn secondary'; del.textContent='Remove';
+        del.addEventListener('click', ()=>{ cart.splice(i,1); renderCart(); });
+
+        controls.appendChild(q); controls.appendChild(del);
+        right.appendChild(controls);
+
+        li.appendChild(left); li.appendChild(right);
+        list.appendChild(li);
+      });
+
+      const total = cart.reduce((s,c)=> s + c.unit * c.qty, 0);
+      totalEl.textContent = fmt(total);
+      checkoutBtn.disabled = false;
+    }
+
+    function clearCart(){
+      cart = [];
+      renderCart();
+    }
+
+    function checkout(){
+      if(cart.length===0) return alert('Cart is empty.');
+      const total = cart.reduce((s,c)=> s + c.unit * c.qty, 0);
+      // Simulate order submission
+      alert('Order placed (demo). Total: ' + fmt(total) + '\\nThank you!');
+      clearCart();
+    }
+
+    // --- Init render ---
+    const kopiList = document.getElementById('kopiList');
+    const tehList = document.getElementById('tehList');
+    const cannedList = document.getElementById('cannedList');
+
+    renderList(kopiList, menuData.kopi);
+    renderList(tehList, menuData.teh);
+    renderList(cannedList, menuData.canned, false);
+
+    // Small accessibility: smooth anchor scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth'}); }
+      });
+    });
+  </script>
+</body>
+</html>
